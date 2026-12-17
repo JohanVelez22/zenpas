@@ -81,8 +81,8 @@ Zenpas es software libre con licencia [MIT](LICENSE).
 
 ## Política de firma de código
 
-Los instaladores de Windows publicados en [Releases](https://github.com/JohanVelez22/zenpas-releases/releases) se firman con un certificado de firma de código para proyectos de código abierto.
+Zenpas está solicitando un certificado de firma de código gratuito para proyectos de código abierto. Mientras llega, los instaladores de [Releases](https://github.com/JohanVelez22/zenpas-releases/releases) van sin firmar y Windows puede avisar de «editor desconocido». Cuando haya certificado, se aplicará esta política:
 
-- **Qué se firma:** solo lo que la CI de este repositorio compila a partir del código de la rama `main` (`.github/workflows/release.yml`). Nunca se firman compilaciones hechas a mano ni binarios de terceros añadidos fuera de las dependencias declaradas.
+- **Qué se firma:** solo lo que la CI de este repositorio compila a partir del código de la rama `main`. Nunca se firman compilaciones hechas a mano ni binarios de terceros añadidos fuera de las dependencias declaradas.
 - **Quién aprueba:** cada firma la aprueba el autor y mantenedor, Johan Velez ([@JohanVelez22](https://github.com/JohanVelez22)), que también es quien revisa y fusiona los cambios.
 - **Privacidad:** Zenpas no envía datos a ningún servidor propio. Solo se conecta a los servicios que el usuario configura (proveedores de IA, voces en la nube, correo, Telegram) y a GitHub para buscar actualizaciones. Las claves se guardan cifradas en el equipo.
