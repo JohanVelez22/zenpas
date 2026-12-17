@@ -1,0 +1,22 @@
+{
+  "id": "calidad-aire",
+  "nombre": "Calidad del aire",
+  "version": "1.0.0",
+  "descripcion": "Índice de calidad del aire, partículas PM2.5 y PM10 e índice UV de cualquier ciudad, con Open-Meteo (sin clave).",
+  "autor": "Equipo Zenpas",
+  "herramientas": [
+    {
+      "name": "actual",
+      "description": "Calidad del aire ahora en una ciudad: índice AQI (EE. UU.), PM2.5, PM10, ozono e índice UV, con una recomendación. Úsala para «¿cómo está el aire en Medellín?» o «¿hay mucho sol (UV)?».",
+      "parameters": {
+        "type": "object",
+        "properties": { "ciudad": { "type": "string", "minLength": 2, "maxLength": 80, "default": "Bogotá" } }
+      },
+      "risk": "seguro",
+      "tipo": "script",
+      "modulo": "aire.js",
+      "funcion": "actual",
+      "timeoutMs": 15000
+    }
+  ]
+}

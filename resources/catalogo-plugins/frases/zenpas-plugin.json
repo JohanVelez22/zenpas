@@ -1,0 +1,22 @@
+{
+  "id": "frases",
+  "nombre": "Frases para el día",
+  "version": "1.0.0",
+  "descripcion": "Una frase célebre o motivadora en español, con su autor. Funciona sin internet.",
+  "autor": "Equipo Zenpas",
+  "herramientas": [
+    {
+      "name": "frase",
+      "description": "Devuelve una frase célebre con su autor. Temas: motivacion, trabajo, vida, humor, cualquiera. Úsala para «dame una frase motivadora» o «necesito ánimo».",
+      "parameters": {
+        "type": "object",
+        "properties": { "tema": { "type": "string", "enum": ["motivacion", "trabajo", "vida", "humor", "cualquiera"], "default": "cualquiera" } }
+      },
+      "risk": "seguro",
+      "tipo": "script",
+      "modulo": "frases.js",
+      "funcion": "frase",
+      "timeoutMs": 5000
+    }
+  ]
+}

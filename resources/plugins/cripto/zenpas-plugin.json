@@ -1,0 +1,40 @@
+{
+  "id": "cripto",
+  "nombre": "Criptomonedas",
+  "version": "1.0.0",
+  "descripcion": "Consulta el precio de criptomonedas en tiempo real con la API pública de CoinGecko (sin clave).",
+  "autor": "Equipo Zenpas",
+  "herramientas": [
+    {
+      "name": "precio",
+      "description": "Precio actual de una o varias criptomonedas y su variación en 24 horas. 'moneda' es el id de CoinGecko en minúsculas (bitcoin, ethereum, solana, cardano, dogecoin, ripple...), varios separados por comas. Si no conoces el id, usa primero cripto__buscar.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "moneda": { "type": "string", "description": "Id de CoinGecko, p. ej. bitcoin", "minLength": 2, "maxLength": 200 },
+          "divisa": { "type": "string", "description": "Divisa de referencia: eur, usd, mxn, cop, ars, clp...", "default": "eur", "maxLength": 10 }
+        },
+        "required": ["moneda"]
+      },
+      "risk": "seguro",
+      "tipo": "http",
+      "url": "https://api.coingecko.com/api/v3/simple/price?ids={{moneda}}&vs_currencies={{divisa}}&include_24hr_change=true",
+      "headers": { "Accept": "application/json" },
+      "respuesta": { "max": 1000 }
+    },
+    {
+      "name": "buscar",
+      "description": "Busca una criptomoneda por nombre o símbolo y devuelve su id de CoinGecko.",
+      "parameters": {
+        "type": "object",
+        "properties": { "nombre": { "type": "string", "minLength": 1, "maxLength": 60 } },
+        "required": ["nombre"]
+      },
+      "risk": "seguro",
+      "tipo": "http",
+      "url": "https://api.coingecko.com/api/v3/search?query={{nombre}}",
+      "headers": { "Accept": "application/json" },
+      "respuesta": { "ruta": "coins", "max": 1500 }
+    }
+  ]
+}

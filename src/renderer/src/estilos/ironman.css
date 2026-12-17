@@ -1,0 +1,101 @@
+/* Huevo de pascua «modo Iron Man» (ver componentes/ModoIronMan.tsx) */
+.ironman {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 196, 64, 0.32), rgba(170, 18, 18, 0.82) 55%, rgba(24, 0, 0, 0.96));
+  animation: ironman-entrada 0.5s ease-out both, ironman-salida 0.9s ease-in 7.1s both;
+}
+.ironman-reticula {
+  position: absolute;
+  width: min(70vmin, 520px);
+  aspect-ratio: 1;
+}
+.ironman-reticula span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 205, 90, 0.75);
+  border-left-color: transparent;
+  border-right-color: transparent;
+  box-shadow: 0 0 24px rgba(255, 180, 40, 0.45);
+  animation: ironman-giro 3s linear infinite;
+}
+.ironman-reticula span:nth-child(2) {
+  inset: 12%;
+  border-color: rgba(255, 90, 60, 0.7);
+  border-top-color: transparent;
+  animation-duration: 2.2s;
+  animation-direction: reverse;
+}
+.ironman-reticula span:nth-child(3) {
+  inset: 30%;
+  border: 3px solid rgba(160, 235, 255, 0.85);
+  box-shadow: 0 0 40px rgba(120, 220, 255, 0.8), inset 0 0 30px rgba(120, 220, 255, 0.6);
+  animation: ironman-reactor 1.2s ease-in-out infinite alternate;
+}
+.ironman-texto {
+  position: relative;
+  text-align: center;
+  color: #ffd76a;
+  text-shadow: 0 0 12px rgba(255, 170, 40, 0.8);
+  font-family: 'Bahnschrift', 'Agency FB', 'Arial Narrow', var(--mono, ui-monospace), sans-serif;
+  font-stretch: condensed;
+  letter-spacing: 0.25em;
+}
+.ironman-rotulo {
+  font-size: 1.05rem;
+  opacity: 0.85;
+}
+.ironman-titulo {
+  font-size: clamp(2.4rem, 8vw, 5rem);
+  font-weight: 700;
+  color: #ffe08a;
+  text-shadow: 0 0 18px rgba(255, 170, 40, 0.95), 0 0 50px rgba(255, 60, 20, 0.7);
+  margin: 0.3em 0;
+  animation: ironman-parpadeo 0.18s steps(2) 4;
+}
+.ironman-sub {
+  font-size: 1.1rem;
+  color: #ffb0a0;
+  letter-spacing: 0.15em;
+}
+@keyframes ironman-entrada {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+@keyframes ironman-salida {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ironman-giro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ironman-reactor {
+  to {
+    box-shadow: 0 0 70px rgba(150, 230, 255, 1), inset 0 0 45px rgba(150, 230, 255, 0.9);
+  }
+}
+@keyframes ironman-parpadeo {
+  50% {
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ironman,
+  .ironman * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .ironman {
+    animation: none;
+  }
+}

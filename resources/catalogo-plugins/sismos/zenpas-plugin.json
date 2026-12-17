@@ -1,0 +1,29 @@
+{
+  "id": "sismos",
+  "nombre": "Sismos",
+  "version": "1.0.0",
+  "descripcion": "Últimos temblores cerca de Colombia (o de una ciudad) con los datos públicos del Servicio Geológico de EE. UU. (USGS).",
+  "autor": "Equipo Zenpas",
+  "herramientas": [
+    {
+      "name": "recientes",
+      "description": "Lista los sismos más recientes de magnitud 3 o más en un radio alrededor de Colombia (o de 'lat'/'lon'). Úsala para «¿tembló hoy?» o «últimos temblores».",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "cantidad": { "type": "integer", "minimum": 1, "maximum": 10, "default": 5 },
+          "dias": { "type": "integer", "minimum": 1, "maximum": 30, "default": 3 },
+          "magnitud_minima": { "type": "number", "minimum": 1, "maximum": 9, "default": 3 },
+          "lat": { "type": "number", "minimum": -90, "maximum": 90, "default": 4.6 },
+          "lon": { "type": "number", "minimum": -180, "maximum": 180, "default": -74.1 },
+          "radio_km": { "type": "integer", "minimum": 50, "maximum": 3000, "default": 1000 }
+        }
+      },
+      "risk": "seguro",
+      "tipo": "script",
+      "modulo": "sismos.js",
+      "funcion": "recientes",
+      "timeoutMs": 12000
+    }
+  ]
+}

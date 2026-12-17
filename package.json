@@ -1,0 +1,120 @@
+{
+  "name": "zenpas",
+  "productName": "Zenpas",
+  "version": "0.3.10",
+  "description": "Zenpas: asistente de voz con IA para Windows, al estilo JARVIS",
+  "main": "./out/main/index.js",
+  "author": "Johan Velez",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "lint": "npm run typecheck",
+    "dist:win": "electron-vite build && electron-builder --win --x64 --publish never",
+    "postinstall": "electron-builder install-app-deps",
+    "capturas": "node scripts/capturas.mjs",
+    "iconos": "node scripts/marca.mjs",
+    "release:win": "electron-vite build && electron-builder --win --x64 --publish always"
+  },
+  "devDependencies": {
+    "@types/mailparser": "3.9.0",
+    "@types/node": "^22.20.7",
+    "@types/nodemailer": "8.0.2",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@mintplex-labs/piper-tts-web": "1.0.5",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "electron-updater": "6.8.11",
+    "exceljs": "4.4.0",
+    "imapflow": "2.12.2",
+    "mailparser": "3.15.1",
+    "mammoth": "1.13.0",
+    "node-llama-cpp": "^3.22.4",
+    "nodemailer": "10.6.2",
+    "qrcode": "1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "selfsigned": "5.5.0",
+    "unpdf": "2.2.3",
+    "zod": "^4.6.7"
+  },
+  "build": {
+    "appId": "com.zenpas.asistente",
+    "productName": "Zenpas",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "out/**/*",
+      "resources/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "resources/**",
+      "node_modules/node-llama-cpp/**",
+      "node_modules/@node-llama-cpp/**"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/plugins",
+        "to": "plugins"
+      },
+      {
+        "from": "resources/catalogo-plugins",
+        "to": "catalogo-plugins"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Zenpas-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Zenpas",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp",
+      "language": "3082"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "JohanVelez22",
+        "repo": "zenpas-releases",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

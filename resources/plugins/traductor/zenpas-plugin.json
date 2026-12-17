@@ -1,0 +1,28 @@
+{
+  "id": "traductor",
+  "nombre": "Traductor",
+  "version": "1.0.0",
+  "descripcion": "Traduce frases entre idiomas con la API pública de MyMemory (sin clave, unas 5.000 palabras al día).",
+  "autor": "Equipo Zenpas",
+  "herramientas": [
+    {
+      "name": "traducir",
+      "description": "Traduce un texto. 'de' y 'a' son códigos de idioma de dos letras: es, en, fr, pt, it, de, ja, zh, ko, ru. Úsala cuando el usuario pida traducir algo o cómo se dice algo en otro idioma.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "texto": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "de": { "type": "string", "description": "Idioma de origen, p. ej. es", "default": "es", "pattern": "^[A-Za-z]{2}$" },
+          "a": { "type": "string", "description": "Idioma de destino, p. ej. en", "default": "en", "pattern": "^[A-Za-z]{2}$" }
+        },
+        "required": ["texto"]
+      },
+      "risk": "seguro",
+      "tipo": "http",
+      "url": "https://api.mymemory.translated.net/get?q={{texto}}&langpair={{de}}%7C{{a}}",
+      "headers": { "Accept": "application/json" },
+      "respuesta": { "ruta": "responseData.translatedText", "max": 1500 },
+      "timeoutMs": 10000
+    }
+  ]
+}

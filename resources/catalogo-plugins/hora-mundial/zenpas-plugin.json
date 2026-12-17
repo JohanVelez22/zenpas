@@ -1,0 +1,23 @@
+{
+  "id": "hora-mundial",
+  "nombre": "Hora en el mundo",
+  "version": "1.0.0",
+  "descripcion": "Qué hora es ahora en otra ciudad o país y cuánta diferencia hay con Colombia. Funciona sin internet.",
+  "autor": "Equipo Zenpas",
+  "herramientas": [
+    {
+      "name": "hora_en",
+      "description": "Hora actual en una ciudad o país (p. ej. 'Madrid', 'Tokio', 'Nueva York', 'México') y la diferencia con Colombia. Úsala para «¿qué hora es en Japón?».",
+      "parameters": {
+        "type": "object",
+        "properties": { "lugar": { "type": "string", "minLength": 2, "maxLength": 60 } },
+        "required": ["lugar"]
+      },
+      "risk": "seguro",
+      "tipo": "script",
+      "modulo": "hora.js",
+      "funcion": "horaEn",
+      "timeoutMs": 5000
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+/* Turret Road (SIL Open Font License 1.1, ver assets/fuentes/OFL-TurretRoad.txt): letra geométrica de
+   esquinas redondeadas y trazo uniforme, estilo «hacker / tecnología» para «SISTEMA DESTRUIDO» */
+@font-face {
+  font-family: 'Zenpas Turret';
+  src: url('../assets/fuentes/TurretRoad-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: block;
+}
+/* Huevo de pascua: secuencia de autodestrucción */
+.autodestruccion {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  cursor: pointer;
+  overflow: hidden;
+  /* tipografía de consola (como un sistema que falla): Cascadia Mono y Consolas vienen con Windows */
+  --ad-fuente: 'Cascadia Mono', 'Cascadia Code', Consolas, 'Lucida Console', ui-monospace, monospace;
+  font-family: var(--ad-fuente);
+  user-select: none;
+  /* color de la temperatura del núcleo (lo fija el componente): cian → ámbar → naranja → rojo */
+  --ad-calor: 255 40 40;
+}
+.autodestruccion-lienzo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.autodestruccion.fase-alerta {
+  /* oscuro: el color lo pone el núcleo, la pantalla solo se tiñe en los bordes */
+  background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.86) 55%, rgb(var(--ad-calor) / 0.18) 100%);
+  animation: ad-pulso 0.9s ease-in-out infinite;
+}
+.autodestruccion.fase-explosion {
+  /* detrás de los fragmentos no queda nada: vacío negro */
+  background: #000;
+}
+.autodestruccion.fase-rearmado {
+  background: rgb(5 8 16 / 0.8);
+  animation: ad-desvanecer 2.2s ease-in forwards;
+}
+@keyframes ad-pulso {
+  0%,
+  100% {
+    box-shadow: inset 0 0 120px 10px rgb(var(--ad-calor) / 0.25);
+  }
+  50% {
+    box-shadow: inset 0 0 200px 30px rgb(var(--ad-calor) / 0.45);
+  }
+}
+@keyframes ad-desvanecer {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.autodestruccion-alerta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: rgb(var(--ad-calor));
+  text-shadow: 0 0 18px rgb(var(--ad-calor) / 0.9);
+}
+.autodestruccion-rotulo {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  animation: ad-parpadeo 0.45s steps(2) infinite;
+}
+@keyframes ad-parpadeo {
+  50% {
+    opacity: 0.35;
+  }
+}
+.autodestruccion-numero {
+  font-family: 'Zenpas Turret', var(--ad-fuente);
+  font-size: 200px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.autodestruccion-barra {
+  width: min(420px, 70vw);
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(var(--ad-calor) / 0.2);
+  overflow: hidden;
+}
+.autodestruccion-barra span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, rgb(0 220 255), rgb(255 214 110) 45%, rgb(255 118 28) 70%, rgb(235 22 14));
+  background-size: min(420px, 70vw) 100%;
+  box-shadow: 0 0 12px rgb(var(--ad-calor));
+}
+.autodestruccion-temp {
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.9;
+}
+.autodestruccion-destello {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  animation: ad-destello 0.45s ease-out forwards;
+}
+@keyframes ad-destello {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.ad-consola {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--ad-fuente);
+  pointer-events: none;
+}
+.ad-consola-marco {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 22px 14px;
+  min-width: min(760px, 86vw);
+  background: rgb(10 0 4 / 0.55);
+  border: 1px solid rgb(255 40 90 / 0.55);
+  box-shadow:
+    0 0 0 1px rgb(0 255 240 / 0.12) inset,
+    0 0 40px rgb(255 20 80 / 0.25);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  animation: ad-marco 0.35s ease-out both;
+}
+@keyframes ad-marco {
+  from {
+    opacity: 0;
+    transform: scaleY(0.02);
+  }
+  60% {
+    opacity: 1;
+    transform: scaleY(1.04);
+  }
+}
+.ad-consola-cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgb(0 255 240 / 0.75);
+  border-bottom: 1px dashed rgb(0 255 240 / 0.3);
+  padding-bottom: 8px;
+}
+.ad-consola-registro {
+  min-height: 6.4em;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: rgb(255 120 160 / 0.9);
+  text-shadow: 0 0 6px rgb(255 30 90 / 0.6);
+  white-space: pre;
+}
+.ad-consola-registro .ad-aviso {
+  color: #ffd23f;
+  text-shadow: 0 0 6px rgb(255 200 40 / 0.6);
+}
+.ad-consola-registro .ad-critico {
+  color: #ff2a4f;
+  font-weight: 700;
+  animation: ad-parpadeo 0.45s steps(2) infinite;
+}
+.ad-volcado {
+  font-size: 10.5px;
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+  color: rgb(0 255 240 / 0.28);
+  white-space: pre;
+  overflow: hidden;
+}
+.autodestruccion-glitch {
+  position: relative;
+  font-family: 'Zenpas Turret', var(--ad-fuente);
+  font-size: clamp(34px, 7vw, 84px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  /* una sola gama, la del fuego: blanco incandescente con resplandor rojo */
+  color: #fff3ea;
+  text-shadow:
+    0 0 6px rgb(255 190 140 / 0.9),
+    0 0 22px rgb(255 80 30 / 0.85),
+    0 0 60px rgb(230 30 10 / 0.6);
+  white-space: nowrap;
+  min-height: 1em;
+  animation: ad-chisporroteo 2.4s 0.4s steps(1) infinite;
+}
+@keyframes ad-desfase {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: translateX(-6px) skewX(-8deg);
+  }
+  13% {
+    transform: none;
+  }
+  58% {
+    transform: translateX(4px);
+  }
+  59% {
+    transform: none;
+  }
+}
+.ad-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.9em;
+  margin-left: 0.08em;
+  vertical-align: -0.08em;
+  background: #00fff0;
+  box-shadow: 0 0 12px rgb(0 255 240 / 0.9);
+  animation: ad-parpadeo 0.8s steps(2) infinite;
+}
+/* líneas de escaneo e interferencia de monitor durante la explosión */
+@keyframes ad-interferencia {
+  50% {
+    transform: translateY(1px);
+    opacity: 0.85;
+  }
+}
+@keyframes ad-chisporroteo {
+  0%, 100% { opacity: 1; }
+  41% { opacity: 0.55; }
+  43% { opacity: 1; }
+  77% { opacity: 0.7; }
+  78% { opacity: 1; }
+}
+.autodestruccion-glitch::before,
+.autodestruccion-glitch::after {
+  content: attr(data-texto);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.autodestruccion-glitch::before {
+  color: rgb(255 120 40);
+  text-shadow: none;
+  opacity: 0.55;
+  animation: ad-glitch-a 0.6s infinite linear alternate-reverse;
+}
+.autodestruccion-glitch::after {
+  color: rgb(255 40 20);
+  opacity: 0.55;
+  text-shadow: none;
+  animation: ad-glitch-b 0.5s infinite linear alternate-reverse;
+}
+@keyframes ad-aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ad-glitch-a {
+  0% {
+    clip-path: inset(10% 0 70% 0);
+    transform: translate(-4px, -2px);
+  }
+  33% {
+    clip-path: inset(50% 0 20% 0);
+    transform: translate(4px, 1px);
+  }
+  66% {
+    clip-path: inset(80% 0 5% 0);
+    transform: translate(-3px, 2px);
+  }
+  100% {
+    clip-path: inset(30% 0 45% 0);
+    transform: translate(3px, -1px);
+  }
+}
+@keyframes ad-glitch-b {
+  0% {
+    clip-path: inset(65% 0 10% 0);
+    transform: translate(4px, 2px);
+  }
+  50% {
+    clip-path: inset(15% 0 60% 0);
+    transform: translate(-4px, -2px);
+  }
+  100% {
+    clip-path: inset(40% 0 35% 0);
+    transform: translate(2px, 1px);
+  }
+}
+.autodestruccion-reinicio {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 120px);
+  transform: translateX(-50%);
+  color: rgb(140 220 255);
+  font-size: 18px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  animation: ad-aparecer 0.6s 0.8s both;
+}
+body.autodestruccion-temblor #root {
+  animation: ad-temblor 0.12s linear infinite;
+}
+@keyframes ad-temblor {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-5px, 3px);
+  }
+  50% {
+    transform: translate(4px, -4px);
+  }
+  75% {
+    transform: translate(-3px, -2px);
+  }
+  100% {
+    transform: translate(3px, 4px);
+  }
+}
+/* reducir movimiento: solo un aviso estático breve */
+.autodestruccion.reducido,
+.autodestruccion.reducido * {
+  animation: none !important;
+}
+.autodestruccion.reducido.fase-rearmado {
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.autodestruccion-temblor #root {
+    animation: none;
+  }
+}
+body.autodestruccion-activa .orbe-capa {
+  transition: opacity 1.4s ease;
+}
+body.autodestruccion-orbe-oculto .orbe-capa {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.autodestruccion-abortar {
+  margin-top: 10px;
+  padding: 8px 26px;
+  border: 1px solid rgb(255 90 90 / 0.8);
+  border-radius: 6px;
+  background: rgb(40 0 0 / 0.6);
+  color: #ffb3b3;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.autodestruccion-abortar:hover,
+.autodestruccion-abortar:focus-visible {
+  background: rgb(120 0 0 / 0.8);
+  color: #fff;
+  outline: none;
+}
+
+/* «SISTEMA DESTRUIDO», solo el título, centrado y por delante de los fragmentos */
+.ad-titulo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: ad-titulo-entrada 0.45s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+@keyframes ad-titulo-entrada {
+  0% {
+    opacity: 0;
+    transform: scale(1.35);
+    filter: blur(10px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

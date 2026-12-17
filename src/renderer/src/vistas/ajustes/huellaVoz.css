@@ -1,0 +1,275 @@
+/* ───────── Ajustes > Voz > Reconocer mi voz (huella vocal) ───────── */
+
+.huella-resumen {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  margin-bottom: 6px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: rgb(255 255 255 / 0.02);
+}
+.huella-resumen.registrada {
+  border-color: rgb(var(--acento-rgb) / 0.28);
+  background: linear-gradient(90deg, rgb(var(--acento-rgb) / 0.07), transparent 70%);
+}
+.huella-icono {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--texto-2);
+  border: 1px solid var(--linea-fuerte);
+}
+.huella-resumen.registrada .huella-icono {
+  color: rgb(var(--acento-rgb));
+  border-color: rgb(var(--acento-rgb) / 0.5);
+  box-shadow: 0 0 16px -4px rgb(var(--acento-rgb) / 0.6), inset 0 0 10px -4px rgb(var(--acento-rgb) / 0.6);
+}
+.huella-resumen-texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+}
+.huella-resumen-texto strong {
+  font-size: 14.5px;
+}
+.huella-acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* asistente */
+.huella-asistente,
+.huella-prueba {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 20px;
+  margin-bottom: 6px;
+  border: 1px solid rgb(var(--acento-rgb) / 0.3);
+  border-radius: var(--radio-l);
+  background:
+    radial-gradient(120% 140% at 50% 0%, rgb(var(--acento-rgb) / 0.08), transparent 60%),
+    var(--superficie-solida);
+}
+.huella-asistente-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.huella-paso {
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--acento-rgb));
+}
+.huella-puntos {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.huella-puntos li {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 11.5px;
+  color: var(--texto-3);
+  border: 1px solid var(--linea-fuerte);
+}
+.huella-puntos li.ok {
+  color: var(--fondo);
+  background: rgb(var(--acento-rgb));
+  border-color: rgb(var(--acento-rgb));
+}
+.huella-puntos li.repetir {
+  color: var(--ambar);
+  border-color: rgb(var(--ambar-rgb) / 0.7);
+}
+.huella-puntos li.actual {
+  color: rgb(var(--acento-rgb));
+  border-color: rgb(var(--acento-rgb));
+  box-shadow: 0 0 0 3px rgb(var(--acento-rgb) / 0.15);
+}
+.huella-barra {
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.06);
+  overflow: hidden;
+}
+.huella-barra span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, rgb(var(--acento-rgb) / 0.6), rgb(var(--acento-rgb)));
+  box-shadow: 0 0 10px rgb(var(--acento-rgb) / 0.7);
+  transition: width 400ms ease;
+}
+.huella-intro p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--texto-2);
+}
+.huella-frase {
+  margin: 4px 0;
+  padding: 22px 26px;
+  font-family: var(--fuente-titulo);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--texto);
+  border-radius: var(--radio);
+  border: 1px solid var(--linea);
+  background: rgb(0 0 0 / 0.25);
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+.huella-frase.escuchando {
+  border-color: rgb(var(--acento-rgb) / 0.45);
+  box-shadow: 0 0 28px -12px rgb(var(--acento-rgb) / 0.8);
+}
+.huella-escucha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.huella-mic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--texto-3);
+  border: 1px solid var(--linea-fuerte);
+}
+.huella-mic.activo {
+  color: rgb(var(--acento-rgb));
+  border-color: rgb(var(--acento-rgb) / 0.6);
+  animation: huella-latido 1.4s ease-in-out infinite;
+}
+@keyframes huella-latido {
+  50% {
+    box-shadow: 0 0 0 6px rgb(var(--acento-rgb) / 0.08);
+  }
+}
+.huella-estado {
+  flex: none;
+  min-width: 230px;
+  font-size: 13px;
+  color: var(--texto-2);
+}
+.huella-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.huella-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  text-align: center;
+}
+.huella-final p {
+  margin: 0;
+}
+.huella-final-icono {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: var(--verde);
+  border: 1px solid rgb(var(--verde-rgb) / 0.5);
+  box-shadow: 0 0 20px -6px rgb(var(--verde-rgb) / 0.8);
+}
+.huella-frase-final {
+  font-family: var(--fuente-titulo);
+  font-size: 22px;
+}
+.nota.huella-nota-error {
+  margin-top: 0;
+  color: var(--rojo);
+  border-color: rgb(var(--rojo-rgb) / 0.3);
+  background: rgb(var(--rojo-rgb) / 0.06);
+}
+
+/* prueba */
+.huella-similitud {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.huella-similitud-pista {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.06);
+}
+.huella-similitud-relleno {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 7px;
+  background: var(--texto-3);
+  transition: width 350ms ease, background var(--transicion);
+}
+.huella-similitud-relleno.ok {
+  background: linear-gradient(90deg, rgb(var(--verde-rgb) / 0.5), var(--verde));
+  box-shadow: 0 0 12px rgb(var(--verde-rgb) / 0.5);
+}
+.huella-similitud-relleno.mal {
+  background: linear-gradient(90deg, rgb(var(--rojo-rgb) / 0.5), var(--rojo));
+}
+.huella-similitud-umbral {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--ambar);
+  box-shadow: 0 0 6px var(--ambar);
+}
+.huella-similitud-texto {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13.5px;
+}
+.huella-similitud-texto strong {
+  font-size: 22px;
+}
+
+/* ajustes */
+.huella-exigencia {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+}
+.huella-exigencia .deslizador {
+  flex: 1;
+}
+.nota.huella-aviso {
+  margin-top: 14px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.nota.huella-aviso svg {
+  flex: none;
+  margin-top: 2px;
+}

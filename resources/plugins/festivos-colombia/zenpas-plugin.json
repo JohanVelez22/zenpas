@@ -1,0 +1,41 @@
+{
+  "id": "festivos-colombia",
+  "nombre": "Festivos de Colombia",
+  "version": "1.1.0",
+  "descripcion": "Días festivos de Colombia (y de otros países) con la API pública Nager.Date, sin clave. Responde «¿cuándo es el próximo puente?».",
+  "autor": "Equipo Zenpas",
+  "herramientas": [
+    {
+      "name": "proximos",
+      "description": "Devuelve los próximos días festivos (los siguientes 'cantidad') desde hoy. Úsala para «¿cuándo es el próximo festivo/puente?». Cada festivo que cae lunes o viernes viene marcado «(puente)»: ese es el próximo puente. 'pais' es el código de dos letras (CO por defecto).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "cantidad": { "type": "integer", "minimum": 1, "maximum": 10, "default": 3 },
+          "pais": { "type": "string", "pattern": "^[A-Za-z]{2}$", "default": "CO" }
+        }
+      },
+      "risk": "seguro",
+      "tipo": "script",
+      "modulo": "festivos.js",
+      "funcion": "proximos",
+      "timeoutMs": 12000
+    },
+    {
+      "name": "del_anio",
+      "description": "Lista todos los días festivos de un año. 'pais' es el código de dos letras (CO por defecto).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "anio": { "type": "integer", "minimum": 2000, "maximum": 2100 },
+          "pais": { "type": "string", "pattern": "^[A-Za-z]{2}$", "default": "CO" }
+        }
+      },
+      "risk": "seguro",
+      "tipo": "script",
+      "modulo": "festivos.js",
+      "funcion": "delAnio",
+      "timeoutMs": 12000
+    }
+  ]
+}

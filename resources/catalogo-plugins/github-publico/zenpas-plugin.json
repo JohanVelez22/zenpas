@@ -1,0 +1,23 @@
+{
+  "id": "github-publico",
+  "nombre": "GitHub (repos públicos)",
+  "version": "1.0.0",
+  "descripcion": "Estrellas, issues abiertos, última versión y última actividad de cualquier repositorio público de GitHub. Sin token (60 consultas por hora).",
+  "autor": "Equipo Zenpas",
+  "herramientas": [
+    {
+      "name": "repositorio",
+      "description": "Resumen de un repositorio público de GitHub: descripción, estrellas, forks, issues abiertos, lenguaje, última versión publicada y fecha del último cambio. 'repo' va como dueño/nombre, p. ej. 'microsoft/vscode'.",
+      "parameters": {
+        "type": "object",
+        "properties": { "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", "maxLength": 140 } },
+        "required": ["repo"]
+      },
+      "risk": "seguro",
+      "tipo": "script",
+      "modulo": "github.js",
+      "funcion": "repositorio",
+      "timeoutMs": 12000
+    }
+  ]
+}

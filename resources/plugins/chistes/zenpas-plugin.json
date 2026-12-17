@@ -1,0 +1,24 @@
+{
+  "id": "chistes",
+  "nombre": "Chistes",
+  "version": "1.0.0",
+  "descripcion": "Cuenta chistes cortos en español, sin conexión a internet. Ejemplo de plugin de tipo script.",
+  "autor": "Equipo Zenpas",
+  "herramientas": [
+    {
+      "name": "contar",
+      "description": "Devuelve un chiste corto en español para contárselo al usuario. Categorías: informatica, animales, cortos, cualquiera.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "categoria": { "type": "string", "enum": ["informatica", "animales", "cortos", "cualquiera"], "default": "cualquiera" }
+        }
+      },
+      "risk": "seguro",
+      "tipo": "script",
+      "modulo": "chistes.js",
+      "funcion": "contar",
+      "timeoutMs": 5000
+    }
+  ]
+}

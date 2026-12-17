@@ -1,0 +1,23 @@
+{
+  "id": "paises",
+  "nombre": "Países del mundo",
+  "version": "1.0.0",
+  "descripcion": "Capital, población, moneda, idiomas y región de cualquier país con la API pública REST Countries, sin clave.",
+  "autor": "Equipo Zenpas",
+  "herramientas": [
+    {
+      "name": "info",
+      "description": "Datos de un país: capital, población, moneda, idiomas, región, prefijo telefónico y países vecinos. 'pais' puede ir en español (p. ej. 'Japón', 'Alemania').",
+      "parameters": {
+        "type": "object",
+        "properties": { "pais": { "type": "string", "minLength": 2, "maxLength": 60 } },
+        "required": ["pais"]
+      },
+      "risk": "seguro",
+      "tipo": "script",
+      "modulo": "paises.js",
+      "funcion": "info",
+      "timeoutMs": 12000
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "wikipedia-es",
+  "nombre": "Wikipedia en español",
+  "version": "1.0.0",
+  "descripcion": "Resúmenes y búsqueda de artículos de la Wikipedia en español mediante su API REST pública.",
+  "autor": "Equipo Zenpas",
+  "herramientas": [
+    {
+      "name": "resumen",
+      "description": "Devuelve el resumen (primer párrafo) del artículo de Wikipedia en español con ese título exacto, p. ej. 'Gabriel García Márquez'. Si no existe, usa wikipedia-es__buscar.",
+      "parameters": {
+        "type": "object",
+        "properties": { "titulo": { "type": "string", "minLength": 1, "maxLength": 200 } },
+        "required": ["titulo"]
+      },
+      "risk": "seguro",
+      "tipo": "http",
+      "url": "https://es.wikipedia.org/api/rest_v1/page/summary/{{titulo}}",
+      "headers": { "Accept": "application/json" },
+      "respuesta": { "ruta": "extract", "max": 2500 }
+    },
+    {
+      "name": "buscar",
+      "description": "Busca artículos de la Wikipedia en español y devuelve hasta 5 títulos con su descripción.",
+      "parameters": {
+        "type": "object",
+        "properties": { "consulta": { "type": "string", "minLength": 1, "maxLength": 200 } },
+        "required": ["consulta"]
+      },
+      "risk": "seguro",
+      "tipo": "http",
+      "url": "https://es.wikipedia.org/w/rest.php/v1/search/title?q={{consulta}}&limit=5",
+      "headers": { "Accept": "application/json" },
+      "respuesta": { "ruta": "pages", "max": 2000 }
+    }
+  ]
+}

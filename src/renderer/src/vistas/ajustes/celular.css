@@ -1,0 +1,306 @@
+/* ───── Ajustes › Celular ───── */
+.celular-cabecera {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--texto-2);
+  border: 1px solid rgb(var(--ambar-rgb) / 0.22);
+  background: rgb(var(--ambar-rgb) / 0.045);
+}
+.celular-cabecera svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--ambar);
+}
+.celular-cabecera b {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.celular-urls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.celular-urls code {
+  font-size: 12.5px;
+  color: rgb(var(--acento-rgb));
+  user-select: text;
+}
+.celular-error {
+  margin: 6px 0 4px;
+}
+.celular-cert {
+  align-items: flex-start;
+  margin: 14px 0 4px;
+  line-height: 1.5;
+}
+.celular-cert svg {
+  flex: none;
+  margin-top: 2px;
+  color: rgb(var(--acento-rgb));
+}
+.celular-cert b {
+  color: var(--texto);
+}
+
+/* panel de emparejamiento */
+.emparejar-panel {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 26px;
+  align-items: center;
+  margin: 10px 0 6px;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgb(var(--acento-rgb) / 0.3);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgb(var(--acento-rgb) / 0.09), transparent 60%),
+    rgb(8 18 29 / 0.6);
+  box-shadow: 0 0 40px -18px rgb(var(--acento-rgb) / 0.6);
+  animation: emparejar-entrar 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.emparejar-panel.solo-codigo {
+  grid-template-columns: 1fr;
+}
+@keyframes emparejar-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.emparejar-qr {
+  position: relative;
+  width: 232px;
+  height: 232px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(var(--acento-rgb) / 0.4), 0 0 34px -6px rgb(var(--acento-rgb) / 0.55);
+}
+.emparejar-qr img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.qr-vacio,
+.qr-caducado {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-weight: 600;
+  color: var(--texto);
+}
+.qr-caducado {
+  background: rgb(2 6 11 / 0.82);
+  backdrop-filter: blur(3px);
+}
+.emparejar-panel.caducado .emparejar-codigo strong {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+.emparejar-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.pasos {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+  color: var(--texto-2);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pasos b,
+.pasos-telegram b {
+  color: var(--texto);
+  font-weight: 600;
+}
+.pasos-telegram {
+  font-size: 13.5px;
+  color: var(--texto-2);
+}
+.pasos-telegram code,
+.guia-telegram code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: rgb(var(--acento-rgb));
+  background: rgb(var(--acento-rgb) / 0.08);
+}
+.emparejar-codigo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.emparejar-codigo .tenue {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.emparejar-codigo strong {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgb(var(--acento-rgb));
+  text-shadow: 0 0 18px rgb(var(--acento-rgb) / 0.45);
+  user-select: text;
+}
+.emparejar-url {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.emparejar-url code {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--texto);
+  background: rgb(var(--acento-rgb) / 0.06);
+  border: 1px solid var(--linea);
+  user-select: text;
+}
+.emparejar-tiempo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--texto-2);
+}
+.barra-tiempo {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgb(var(--acento-rgb) / 0.1);
+}
+.barra-tiempo span {
+  display: block;
+  height: 100%;
+  background: rgb(var(--acento-rgb));
+  box-shadow: 0 0 8px rgb(var(--acento-rgb));
+  transition: width 1s linear;
+}
+
+/* dispositivos */
+.dispositivo-icono {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: rgb(var(--acento-rgb));
+  background: rgb(var(--acento-rgb) / 0.08);
+  border: 1px solid rgb(var(--acento-rgb) / 0.2);
+}
+
+/* telegram */
+.guia-telegram {
+  margin: 0 0 8px;
+  padding: 14px 16px 14px 34px;
+  border-radius: 12px;
+  border: 1px solid var(--linea);
+  background: rgb(8 18 29 / 0.45);
+  font-size: 13px;
+  color: var(--texto-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.guia-telegram b {
+  color: var(--texto);
+  font-weight: 600;
+}
+.guia-telegram li::marker {
+  color: rgb(var(--acento-rgb));
+  font-family: var(--mono);
+}
+.estado-bot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--linea-fuerte);
+  color: var(--texto-2);
+  font-size: 13px;
+}
+.estado-bot div {
+  display: flex;
+  flex-direction: column;
+}
+.estado-bot strong {
+  color: var(--texto);
+  font-family: var(--mono);
+  font-weight: 500;
+}
+.estado-bot.ok {
+  border-color: rgb(var(--verde-rgb) / 0.3);
+  background: rgb(var(--verde-rgb) / 0.04);
+}
+.estado-bot.ok svg {
+  color: var(--verde);
+}
+.estado-bot.mal {
+  border-color: rgb(var(--rojo-rgb) / 0.35);
+  background: rgb(var(--rojo-rgb) / 0.05);
+}
+.estado-bot.mal svg,
+.estado-bot.mal span {
+  color: var(--rojo);
+}
+.chips-usuarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 30px;
+  align-items: center;
+}
+.chip-usuario {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 6px 0 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: rgb(var(--acento-rgb));
+  border: 1px solid rgb(var(--acento-rgb) / 0.35);
+  background: rgb(var(--acento-rgb) / 0.07);
+}
+.chip-usuario button {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--texto-2);
+}
+.chip-usuario button:hover {
+  color: var(--rojo);
+  background: rgb(var(--rojo-rgb) / 0.12);
+}
+
+@media (max-width: 980px) {
+  .emparejar-panel {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}

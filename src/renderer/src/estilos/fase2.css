@@ -1,0 +1,739 @@
+/* ───────────────────────── Zenpas · fase 2: herramientas nuevas, contactos, visión, voz neural, navegador ───────────────────────── */
+
+/* ───── tarjetas de herramientas ───── */
+.tarjeta-tool {
+  --tipo-rgb: var(--acento-rgb);
+}
+.tarjeta-tool.tool-whatsapp {
+  --tipo-rgb: 37 211 102;
+}
+.tarjeta-tool.tool-telegram {
+  --tipo-rgb: 79 182 255;
+}
+.tarjeta-tool.tool-musica {
+  --tipo-rgb: 154 123 255;
+}
+.tarjeta-tool.tool-camara,
+.tarjeta-tool.tool-pantalla,
+.tarjeta-tool.tool-imagen {
+  --tipo-rgb: 255 191 94;
+}
+.tool-cabecera {
+  gap: 11px;
+  padding: 8px 10px;
+}
+.tool-tipo {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: rgb(var(--tipo-rgb));
+  background: rgb(var(--tipo-rgb) / 0.1);
+  border: 1px solid rgb(var(--tipo-rgb) / 0.28);
+}
+.tarjeta-tool.estado-ejecutando .tool-tipo {
+  box-shadow: 0 0 14px -2px rgb(var(--tipo-rgb) / 0.6);
+}
+.tool-tipo .tool-indicador {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid #08121c;
+  background: rgb(var(--tool-rgb));
+  color: #04101a;
+}
+.tarjeta-tool.estado-ejecutando .tool-tipo .tool-indicador {
+  background: #08121c;
+  color: rgb(var(--acento-rgb));
+}
+.tool-tipo .tool-indicador .girador {
+  width: 9px;
+  height: 9px;
+}
+.tool-textos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.tool-textos .tool-nombre {
+  flex: none;
+  font-family: var(--fuente);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--texto);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tool-extracto {
+  font-size: 12px;
+  color: var(--texto-2);
+  font-style: italic;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tool-estado {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+/* ───── chip HUD del navegador (bajo el reloj, en la columna izquierda del escenario) ───── */
+.chip-navegador {
+  position: absolute;
+  top: 100px;
+  left: 24px;
+  z-index: 3;
+  width: 272px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px 10px 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgb(var(--acento-rgb) / 0.3);
+  background: linear-gradient(180deg, rgb(14 28 44 / 0.78), rgb(6 14 24 / 0.86));
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.04),
+    0 0 30px -12px rgb(var(--acento-rgb) / 0.7),
+    0 18px 40px -20px #000;
+  animation: chip-entrar 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes chip-entrar {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+.chip-navegador::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: -1px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgb(var(--acento-rgb));
+  box-shadow: 0 0 10px rgb(var(--acento-rgb));
+}
+.chip-nav-fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.chip-nav-icono {
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: rgb(var(--acento-rgb));
+  background: rgb(var(--acento-rgb) / 0.1);
+}
+.chip-nav-pulso {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--verde);
+  box-shadow: 0 0 8px var(--verde);
+  animation: latido 1.8s ease-in-out infinite;
+}
+@keyframes latido {
+  50% {
+    opacity: 0.35;
+  }
+}
+.chip-nav-textos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.chip-nav-etiqueta {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--acento-rgb) / 0.75);
+}
+.chip-nav-titulo {
+  font-size: 13px;
+  color: var(--texto);
+  font-weight: 500;
+}
+.chip-nav-pie {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.chip-nav-sitio {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--texto-3);
+}
+.chip-nav-boton {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--texto-2);
+  border: 1px solid var(--linea-fuerte);
+  background: rgb(255 255 255 / 0.03);
+  transition: all var(--transicion);
+}
+.chip-nav-boton:hover {
+  color: rgb(var(--acento-rgb));
+  border-color: rgb(var(--acento-rgb) / 0.5);
+  background: rgb(var(--acento-rgb) / 0.08);
+}
+.chip-nav-boton.cerrar:hover {
+  color: var(--rojo);
+  border-color: rgb(var(--rojo-rgb) / 0.5);
+  background: rgb(var(--rojo-rgb) / 0.08);
+}
+@media (max-height: 560px) {
+  .chip-navegador {
+    top: 18px;
+  }
+}
+@container (max-width: 640px) {
+  .chip-navegador {
+    width: 230px;
+  }
+}
+
+/* ───── vista previa de mensajes (confirmación) ───── */
+.previa-mensaje {
+  --app-rgb: 37 211 102;
+  margin-top: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--linea);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgb(var(--app-rgb) / 0.05), transparent 50%),
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.012) 0 10px, transparent 10px 20px),
+    rgb(0 0 0 / 0.35);
+}
+.previa-mensaje.previa-telegram {
+  --app-rgb: 79 182 255;
+}
+.previa-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--linea);
+  background: rgb(255 255 255 / 0.025);
+}
+.previa-avatar {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgb(var(--app-rgb));
+  background: rgb(var(--app-rgb) / 0.12);
+  border: 1px solid rgb(var(--app-rgb) / 0.35);
+}
+.previa-quien {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.previa-quien strong {
+  font-size: 14px;
+  color: #fff;
+}
+.previa-quien .mono {
+  font-size: 11.5px;
+  color: var(--texto-3);
+}
+.previa-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgb(var(--app-rgb));
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(var(--app-rgb) / 0.08);
+  border: 1px solid rgb(var(--app-rgb) / 0.25);
+}
+.previa-hilo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 16px 14px 14px 56px;
+}
+.burbuja {
+  position: relative;
+  max-width: 100%;
+  padding: 8px 12px 6px;
+  border-radius: 12px 12px 3px 12px;
+  background:
+    linear-gradient(180deg, rgb(var(--app-rgb) / 0.2), rgb(var(--app-rgb) / 0.13)),
+    #08131a;
+  border: 1px solid rgb(var(--app-rgb) / 0.3);
+  color: #eafaf1;
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: 0 8px 20px -12px rgb(var(--app-rgb) / 0.6);
+}
+.previa-telegram .burbuja {
+  color: #eaf5ff;
+}
+.burbuja p {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.burbuja-hora {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: rgb(var(--app-rgb) / 0.85);
+}
+.burbuja-adjunto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  color: var(--texto);
+  max-width: 100%;
+}
+.burbuja-adjunto svg {
+  flex: none;
+  color: rgb(var(--app-rgb));
+}
+
+/* ───── contactos ───── */
+.avatar {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(var(--acento-rgb));
+  background:
+    radial-gradient(circle at 30% 25%, rgb(var(--acento-rgb) / 0.22), transparent 70%),
+    rgb(var(--acento-rgb) / 0.06);
+  border: 1px solid rgb(var(--acento-rgb) / 0.35);
+  box-shadow: 0 0 16px -6px rgb(var(--acento-rgb) / 0.6);
+}
+.avatar.grande {
+  width: 46px;
+  height: 46px;
+  font-size: 15px;
+}
+.lista-contactos .item {
+  padding: 12px 14px 12px 16px;
+}
+.contacto-nombre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.contacto-nombre strong {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  color: #fff;
+  margin-right: 4px;
+}
+.chip-alias {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 4px 0 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: rgb(var(--acento-rgb));
+  background: rgb(var(--acento-rgb) / 0.08);
+  border: 1px solid rgb(var(--acento-rgb) / 0.25);
+  white-space: nowrap;
+  /* una frase o un alias larguísimo no debe salirse de la tarjeta: se corta con «…» (el texto completo va en title) */
+  max-width: 100%;
+  min-width: 0;
+}
+.chip-alias-texto {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chip-alias button {
+  flex: none;
+}
+.chip-alias.estatico {
+  display: inline-block;
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  height: 20px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  color: var(--texto-2);
+  background: rgb(255 255 255 / 0.04);
+  border-color: var(--linea);
+}
+.chip-alias button {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: inherit;
+  opacity: 0.7;
+}
+.chip-alias button:hover {
+  opacity: 1;
+  background: rgb(var(--acento-rgb) / 0.2);
+}
+.contacto-vias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 2px;
+}
+.contacto-via {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--texto-2);
+}
+.contacto-via svg {
+  color: var(--texto-3);
+}
+.contacto-via.preferida {
+  color: var(--texto);
+}
+.contacto-via.preferida svg {
+  color: rgb(var(--acento-rgb));
+}
+.insignia.app-whatsapp {
+  color: rgb(37 211 102);
+  border-color: rgb(37 211 102 / 0.3);
+  background: rgb(37 211 102 / 0.07);
+}
+.insignia.app-telegram {
+  color: rgb(79 182 255);
+  border-color: rgb(79 182 255 / 0.3);
+  background: rgb(79 182 255 / 0.07);
+}
+.item.contacto .boton-icono {
+  opacity: 0.55;
+}
+.item.contacto:hover .boton-icono,
+.item.contacto .boton-icono:focus-visible {
+  opacity: 1;
+}
+.item.contacto.borrando {
+  background: rgb(var(--rojo-rgb) / 0.05);
+}
+.confirmar-borrado {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--texto);
+  white-space: nowrap;
+}
+.formulario-contacto {
+  padding: 18px 20px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-color: rgb(var(--acento-rgb) / 0.3);
+  background:
+    radial-gradient(ellipse 70% 50% at 0% 0%, rgb(var(--acento-rgb) / 0.06), transparent 70%),
+    rgb(10 22 35 / 0.7);
+  animation: aparecer 200ms ease-out;
+}
+.lista-items > li > .formulario-contacto {
+  margin: 8px;
+}
+.formulario-contacto .campo {
+  margin: 0;
+}
+.formulario-contacto .formulario-botones {
+  margin-top: 2px;
+  align-items: center;
+}
+.formulario-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.formulario-cabecera h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+.formulario-cabecera p {
+  font-size: 12.5px;
+}
+.entrada-chips {
+  height: auto;
+  min-height: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  cursor: text;
+}
+.entrada-chips:focus-within {
+  border-color: rgb(var(--acento-rgb) / 0.6);
+  box-shadow: 0 0 0 3px rgb(var(--acento-rgb) / 0.12);
+}
+.entrada-chips input {
+  flex: 1;
+  min-width: 90px;
+  height: 22px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--texto);
+  font-size: 13px;
+}
+.entrada-chips input::placeholder {
+  color: var(--texto-3);
+}
+.campo-telefono {
+  display: flex;
+  gap: 8px;
+}
+.campo-telefono .selector {
+  flex: none;
+  min-width: 0;
+  width: 150px;
+}
+.entrada-prefijo {
+  position: relative;
+  display: flex;
+}
+.entrada-prefijo > span {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--texto-3);
+  font-size: 13px;
+  pointer-events: none;
+}
+.entrada-prefijo .entrada {
+  padding-left: 26px;
+}
+.texto-aviso {
+  margin-right: auto;
+  font-size: 12.5px;
+  color: var(--ambar);
+}
+.vacio-contactos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 36px 24px;
+  text-align: center;
+  color: rgb(var(--acento-rgb) / 0.7);
+}
+.vacio-contactos p {
+  max-width: 44ch;
+  color: var(--texto-2);
+}
+.contactos-nota {
+  margin-top: 16px;
+}
+.contactos-nota em {
+  color: var(--texto);
+}
+
+/* ───── visión ───── */
+.sugerencias-vision {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+.sugerencias-vision .tenue {
+  margin-right: 4px;
+}
+.sugerencias-vision .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sugerencias-vision .chip .insignia {
+  height: 17px;
+  padding: 0 5px;
+  font-size: 10px;
+}
+.privacidad-vision {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.privacidad-punto {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--linea);
+  background: rgb(10 22 35 / 0.45);
+}
+.privacidad-punto strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--texto);
+  margin-bottom: 4px;
+}
+.privacidad-punto p {
+  font-size: 12.5px;
+  color: var(--texto-2);
+  line-height: 1.5;
+}
+.privacidad-icono {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: rgb(var(--acento-rgb));
+  background: rgb(var(--acento-rgb) / 0.08);
+  border: 1px solid rgb(var(--acento-rgb) / 0.25);
+}
+@media (max-width: 1100px) {
+  .privacidad-vision {
+    grid-template-columns: 1fr;
+  }
+  .privacidad-punto {
+    flex-direction: row;
+  }
+  .privacidad-icono {
+    flex: none;
+  }
+}
+
+/* ───── voz neural ───── */
+.opciones-tarjeta.motores-voz {
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+}
+.motores-voz .opcion-tarjeta {
+  padding-right: 34px;
+}
+.motores-voz .opcion-tarjeta .insignia {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.motores-voz .opcion-tarjeta.recomendada:not(.activa) {
+  border-color: rgb(var(--acento-rgb) / 0.3);
+}
+.lista-voces {
+  width: 100%;
+}
+.voz-neural {
+  align-items: flex-start;
+}
+.voz-neural > .boton,
+.voz-neural > .insignia,
+.voz-neural > .boton-icono,
+.voz-neural > .tenue,
+.voz-neural > .confirmar-borrado {
+  align-self: center;
+}
+.voz-neural.en-uso {
+  background: rgb(var(--acento-rgb) / 0.05);
+}
+.voz-marca {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--linea-fuerte);
+}
+.voz-marca.activa {
+  background: rgb(var(--acento-rgb));
+  border-color: rgb(var(--acento-rgb));
+  color: var(--fondo);
+  box-shadow: 0 0 10px rgb(var(--acento-rgb) / 0.6);
+}
+.voz-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.voz-neural .progreso {
+  margin-top: 6px;
+  max-width: 420px;
+}
+
+/* ───── onboarding: elección de voz ───── */
+.onb-voces {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.onb-opcion.compacta {
+  padding: 12px 14px;
+  gap: 12px;
+}
+.onb-opcion.compacta .onb-opcion-texto {
+  font-size: 12.5px;
+  gap: 4px;
+}
+.onb-opcion.compacta .onb-opcion-texto strong {
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.formulario-contacto .segmentado {
+  align-self: flex-start;
+}

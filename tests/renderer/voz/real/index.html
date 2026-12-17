@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- misma CSP que src/renderer/index.html -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'"
+    />
+    <title>Prueba real de voz neural</title>
+  </head>
+  <body>
+    <pre id="salida">cargando…</pre>
+    <script type="module" src="./prueba.ts"></script>
+  </body>
+</html>

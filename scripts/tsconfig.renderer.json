@@ -1,0 +1,16 @@
+{
+  "//": "Copia de tsconfig.web.json sin baseUrl (TypeScript 7 lo eliminó). Solo para verificar el renderer.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable", "WebWorker"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "paths": { "@shared/*": ["../src/shared/*"], "@renderer/*": ["../src/renderer/src/*"] }
+  },
+  "include": ["../src/renderer/src/**/*", "../src/shared/**/*", "../src/preload/*.d.ts", "../tests/renderer/**/*"]
+}

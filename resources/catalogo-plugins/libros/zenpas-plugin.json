@@ -1,0 +1,24 @@
+{
+  "id": "libros",
+  "nombre": "Libros",
+  "version": "1.0.0",
+  "descripcion": "Busca libros por título, autor o tema en Open Library: autor, año, páginas y ediciones. Sin clave.",
+  "autor": "Equipo Zenpas",
+  "herramientas": [
+    {
+      "name": "buscar",
+      "description": "Busca libros por título, autor o tema y devuelve hasta 5 con autor, año de primera publicación y páginas. Úsala para «¿quién escribió…?» o «libros de García Márquez».",
+      "parameters": {
+        "type": "object",
+        "properties": { "consulta": { "type": "string", "minLength": 2, "maxLength": 150 } },
+        "required": ["consulta"]
+      },
+      "risk": "seguro",
+      "tipo": "http",
+      "url": "https://openlibrary.org/search.json?q={{consulta}}&limit=5&fields=title,author_name,first_publish_year,number_of_pages_median,edition_count",
+      "headers": { "Accept": "application/json" },
+      "respuesta": { "ruta": "docs", "max": 2500 },
+      "timeoutMs": 12000
+    }
+  ]
+}

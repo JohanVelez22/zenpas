@@ -1,0 +1,398 @@
+/* ───── Ajustes › Apariencia: temas, colores por estado y orbe flotante ───── */
+
+/* temas predefinidos */
+.temas-orbe {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.tema-orbe {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 14px 12px;
+  text-align: left;
+  border-radius: 12px;
+  border: 1px solid var(--linea);
+  background:
+    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--tema) 10%, transparent), transparent 70%),
+    rgb(10 22 35 / 0.45);
+  font-size: 12px;
+  color: var(--texto-2);
+  transition:
+    border-color var(--transicion),
+    background var(--transicion),
+    transform var(--transicion);
+}
+.tema-orbe:hover {
+  border-color: color-mix(in srgb, var(--tema) 45%, transparent);
+  transform: translateY(-1px);
+}
+.tema-orbe.activa {
+  border-color: color-mix(in srgb, var(--tema) 70%, transparent);
+  box-shadow: 0 0 26px -12px var(--tema);
+}
+.tema-orbe.activa .opcion-marca {
+  background: var(--tema);
+  border-color: var(--tema);
+  color: var(--fondo);
+}
+.tema-orbe strong {
+  margin-top: 8px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--texto);
+}
+.tema-orbe-desc {
+  min-height: 2.6em;
+}
+.tema-orbe-paleta {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+.tema-orbe-paleta i {
+  width: 14px;
+  height: 6px;
+  border-radius: 3px;
+}
+.tema-miniatura {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--c1) 30%, transparent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--c1) 18%, transparent) 0%, transparent 70%);
+}
+.tema-miniatura-nucleo {
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, var(--c1) 35%, var(--c2) 75%, transparent 100%);
+  box-shadow:
+    0 0 14px 2px color-mix(in srgb, var(--c1) 70%, transparent),
+    0 0 30px 4px color-mix(in srgb, var(--c3) 25%, transparent);
+}
+.tema-miniatura-punto {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 6px var(--c);
+  transform: rotate(var(--a)) translateX(27px);
+}
+
+/* colores por estado */
+.colores-estado {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) 1fr;
+  gap: 26px;
+  align-items: start;
+}
+.colores-estado-vista {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.vista-previa-estado {
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--c) 9%, transparent), transparent 70%),
+    rgb(0 0 0 / 0.35);
+  transition: background 600ms ease;
+}
+.vista-previa-etiqueta {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+.vista-previa-etiqueta i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+}
+.vista-previa-ciclo {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+}
+.girando {
+  animation: girar-ciclo 2.6s linear infinite;
+}
+@keyframes girar-ciclo {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .girando {
+    animation: none;
+  }
+}
+.chips-estado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--linea);
+  background: rgb(255 255 255 / 0.02);
+  font-size: 12px;
+  color: var(--texto-2);
+  transition: all var(--transicion);
+}
+.chip-estado i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 6px var(--c);
+}
+.chip-estado:hover {
+  color: var(--texto);
+  border-color: var(--linea-fuerte);
+}
+.chip-estado.activo {
+  color: var(--texto);
+  border-color: color-mix(in srgb, var(--c) 60%, transparent);
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+}
+.colores-estado-lista .fila {
+  padding-top: 0;
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+}
+.color-estado {
+  display: grid;
+  grid-template-columns: 30px minmax(110px, 1fr) auto auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 10px;
+  margin: 0 -10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition:
+    background var(--transicion),
+    border-color var(--transicion),
+    opacity var(--transicion);
+}
+.color-estado:hover,
+.color-estado.activo {
+  background: rgb(255 255 255 / 0.025);
+}
+.color-estado.activo {
+  border-color: color-mix(in srgb, var(--c) 28%, transparent);
+}
+.color-estado.bloqueado .color-estado-rapidas,
+.color-estado.bloqueado .muestra.personalizada {
+  opacity: 0.35;
+}
+.color-estado-muestra {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #fff 0%, var(--c) 32%, color-mix(in srgb, var(--c) 30%, #000) 100%);
+  box-shadow:
+    0 0 14px -1px var(--c),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  transition:
+    background 300ms ease,
+    box-shadow 300ms ease;
+}
+.color-estado-texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.color-estado-texto strong,
+.color-estado-texto > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.color-estado-texto strong {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--texto);
+}
+.color-estado-texto > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--texto-3);
+}
+.color-estado-marca {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(var(--acento-rgb));
+}
+.color-estado-rapidas {
+  display: flex;
+  gap: 6px;
+}
+.muestra.mini {
+  width: 18px;
+  height: 18px;
+  box-shadow:
+    0 0 8px -2px var(--muestra),
+    inset 0 0 0 1.5px rgb(0 0 0 / 0.35);
+}
+.muestra.mini.activa {
+  outline-width: 1.5px;
+  outline-offset: 2px;
+}
+.muestra.mini:disabled {
+  transform: none;
+  cursor: default;
+}
+.color-estado .muestra.personalizada {
+  height: 28px;
+  min-width: 104px;
+}
+.color-estado .muestra.personalizada input {
+  width: 20px;
+  height: 20px;
+}
+.muestra.personalizada.deshabilitada {
+  cursor: default;
+}
+
+/* orbe flotante */
+.orbe-flotante-opciones {
+  transition: opacity var(--transicion);
+}
+.orbe-flotante-opciones.apagado {
+  opacity: 0.55;
+}
+.orbe-flotante-opciones .deslizador input {
+  width: 200px;
+}
+.selector-esquina {
+  position: relative;
+  width: 132px;
+  height: 84px;
+  border-radius: 8px;
+  border: 1px solid var(--linea-fuerte);
+  background:
+    linear-gradient(160deg, rgb(var(--acento-rgb) / 0.06), transparent 60%),
+    rgb(0 0 0 / 0.3);
+}
+.selector-esquina-barra {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 9px;
+  border-top: 1px solid var(--linea);
+  background: rgb(255 255 255 / 0.04);
+  border-radius: 0 0 8px 8px;
+}
+.selector-esquina-punto {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px dashed var(--linea-fuerte);
+  transition: all var(--transicion);
+}
+.selector-esquina-punto:hover {
+  border-color: rgb(var(--acento-rgb) / 0.6);
+  background: rgb(var(--acento-rgb) / 0.1);
+}
+.selector-esquina-punto.arriba-izquierda {
+  left: 7px;
+  top: 7px;
+}
+.selector-esquina-punto.arriba-derecha {
+  right: 7px;
+  top: 7px;
+}
+.selector-esquina-punto.abajo-izquierda {
+  left: 7px;
+  bottom: 15px;
+}
+.selector-esquina-punto.abajo-derecha {
+  right: 7px;
+  bottom: 15px;
+}
+.selector-esquina-punto.activo,
+.selector-esquina-punto.previo {
+  border-style: solid;
+  border-color: rgb(var(--acento-rgb) / 0.8);
+  background: radial-gradient(circle, #fff 0%, rgb(var(--acento-rgb)) 35%, rgb(var(--acento-rgb) / 0.15) 72%);
+  box-shadow: 0 0 14px -2px rgb(var(--acento-rgb));
+}
+.selector-esquina-punto.previo {
+  opacity: 0.4;
+}
+
+@media (max-width: 1100px) {
+  .temas-orbe {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Los cortes de la lista de colores dependen del ancho REAL disponible (no del de la ventana: la barra de
+   pestañas de Ajustes y el chat se lo comen). Antes, entre ~980 y ~1250 px de ventana el nombre del estado
+   («Escuchando») quedaba debajo de las otras columnas. */
+.colores-estado-lista {
+  container-type: inline-size;
+  min-width: 0;
+}
+@container (max-width: 585px) {
+  .color-estado {
+    grid-template-columns: 30px minmax(0, 1fr) auto auto;
+    row-gap: 6px;
+  }
+  /* las muestras rápidas bajan a una segunda fila en vez de desaparecer */
+  .color-estado-rapidas {
+    grid-row: 2;
+    grid-column: 2 / -1;
+    flex-wrap: wrap;
+  }
+}
+@container (max-width: 370px) {
+  .color-estado {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    row-gap: 6px;
+  }
+  .color-estado > .boton {
+    grid-row: 3;
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+}
+@container (max-width: 700px) {
+  .colores-estado {
+    grid-template-columns: 1fr;
+  }
+  .colores-estado-vista {
+    position: static;
+    max-width: 320px;
+  }
+}

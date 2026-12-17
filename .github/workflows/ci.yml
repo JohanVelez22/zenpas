@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pruebas:
+    name: Tipos y pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  instalador-windows:
+    name: Instalador de Windows
+    runs-on: windows-latest
+    needs: pruebas
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Construir instalador (NSIS x64)
+        run: npm run dist:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # el instalador (~570 MB) supera la cuota de artifacts de una cuenta gratuita (500 MB): si no
+      # cabe, la compilación sigue contando como buena (para probarlo se compila en el PC de Johan)
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: Zenpas-instalador-windows
+          path: release/*.exe
+          if-no-files-found: error
+          # cada instalador pesa ~700 MB: guardarlos 90 días llenó la cuota de artifacts del repositorio
+          retention-days: 3
