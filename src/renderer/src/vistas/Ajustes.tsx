@@ -93,7 +93,7 @@ function AcercaDe(): React.JSX.Element {
             </dl>
           )}
           <div className="fila-botones">
-            {enlace('https://github.com/JohanVelez22/proyecto-zenpas', 'Código fuente')}
+            {enlace('https://github.com/JohanVelez22/zenpas', 'Código fuente')}
             <button type="button" className="boton fantasma" onClick={() => void actualizar({ onboardingDone: false })}>
               Repetir la bienvenida
             </button>
